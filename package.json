@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "gen:sample": "node scripts/gen-sample.mjs",
+    "gen:bilingual": "node scripts/gen-bilingual.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

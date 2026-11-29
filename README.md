@@ -6,6 +6,12 @@ React + TypeScript + IndexedDB 的纯前端本地电子书阅读器。输入为�
 **核心原则：位置永远记（稳定段落号, 段内 Unicode 码点偏移）；页码只是当前布局的派生值，绝不入库。**
 所以读者调大字号后，继续读的还是原来那句话，而不是跟着旧页码迷路。
 
+应用有两种阅读方式，顶栏“单语阅读 / 双语并排”切换：
+
+- **单语阅读**：原有的分页/连续阅读器（下述全部功能）。
+- **双语并排**：以两份本地图书 + 人工确认的对齐组为输入，并排对照阅读。
+  对齐只声明**组级**对应（每组列双方连续段，可一对多或单侧缺失），组内进度仅作定位辅助、**绝不假称句级对齐**。
+
 ## 功能
 
 - 分页阅读：上一页/下一页（按钮或 ←/→ 键）、章首/章末跳转
@@ -23,6 +29,22 @@ React + TypeScript + IndexedDB 的纯前端本地电子书阅读器。输入为�
 - 检查面板：当前页每行 ↔ 原文（段落号、码点区间）对照、页边界正式/待定、布局版本信息
 - 替换图书：同 id 不同 edition 视为新版，旧书签按原版本保留；
   段落在新版缺失时明确提示“无法定位”，不挂去同名标题
+
+### 双语并排阅读
+
+- **输入**：两份本地图书 JSON + 一份对齐文档（人工确认的对齐组）。每组列双方**连续**段落，
+  可一对多（短原文 ↔ 两段长译）或单侧缺失（某侧为空 = 缺口）。
+- **只声明组级**：同侧段不得入多组、组序两侧必须一致；违反则**先报错、拒绝应用，不擅选**。
+  组内进度只作定位辅助，界面始终标注“组级 / 仅定位辅助，非句级”。
+- **主动选段联动**：点任一侧某段 → 另一边定位到同一组（组级）并高亮；选到未入组段会如实提示，不硬挂相邻组。
+- **两种呈现**（设置面板切换）：
+  - **等高行共同滚动**：每组一行、左右共同滚动；短侧留白、长译撑高整行——直观，但短侧有空白。
+  - **两栏联动**：两栏各自独排滚动；主动滚动的一栏转“主控”，另一栏按当前组定位（组内定位 + 回授控制）；紧凑。
+- **回授控制**：程序滚动（联动发起）不反触联动；只有另一栏的**主动滚动**才转主控。
+  改对齐时先令受影响位置“待重定位”并作废在途回调（token），**旧回调不会把视图拉回旧组**。
+- **缺译文保缺口**：某组某侧无对应段落时显示“缺口”占位，**不借用相邻段**；删译段后按段落号重定位，保留缺口。
+- **删译段 / 互换栏宽 / 快速点不同组 / 调单侧字号**：都会重算布局并说明；单侧字号只影响该侧，当前组不变、不串组。
+- **持久化**：保存原文/译文两份图书版本、对齐版本与当前组（组 id + 锚段），重开后恢复。
 
 ## 本地启动
 
@@ -53,23 +75,35 @@ docker compose up --build    # 或：docker build -t ebook-reader . && docker ru
 ## 测试与验证方式
 
 ```bash
-npm test             # vitest：44 个用例（字素/断行/分页/会话/store 集成）
+npm test             # vitest：72 个用例（字素/断行/分页/会话/store 集成/对齐/双语）
 npm run build        # 含 tsc --noEmit 严格类型检查
 ```
 
 实际执行过的验证（结论只覆盖这些）：
 
-1. `npm test` — 44/44 通过。覆盖：组合字符/ZWJ/旗帜/keycap 不拆、码点偏移换算、
+1. `npm test` — 72/72 通过。覆盖：组合字符/ZWJ/旗帜/keycap 不拆、码点偏移换算、
    贪心断行、空段占位行、标题与正文首行同页、超高段跨页、行高/字素超界回退、
    锚点→行→页映射、增量会话逐块推进、**旧设置异步结果被丢弃**、
    store 集成（jsdom + fake-indexeddb）：初始化载入示例书、改字号锚点不变、
    快速连改不串版、长段中间加书签、v1→v2 替换后旧书签保留且缺段书签提示无法定位、
    关闭重开恢复位置与设置、持久化记录不含页码、极窄视口回退连续阅读、跳未排区等待章末边界。
-2. `npm run build` — 类型检查与构建通过。
-3. `npm run preview` 后 `curl` 冒烟：`/`、`/books/sample-book.json`、
-   `/books/sample-book-v2.json` 均返回 200。
-4. `npm ci` 在干净目录从 lock 文件安装成功（Dockerfile 的 `npm ci` 步骤据此可信）。
-5. Dockerfile/nginx.conf 为静态审查（本开发容器无 Docker 守护进程，未实际 `docker build`）；
+2. 双语并排（`tests/align.test.ts`、`tests/bilingual.test.ts`、`tests/bilingual-ui.test.ts`）：
+   - 对齐校验：一对多、单侧缺失降级为缺口、同侧段入多组报错、组序不一致报错、
+     组内不连续报错、版本不同给出 note；结构非法（空文档/双侧空组）被拒。
+   - 双语 store：载入两份图书+对齐、选原文段 4→组 3、选译文段 5→同组且标组级、
+     单侧缺失组该侧为缺口不借邻段、选未入组段只告警不硬挂、
+     调单侧字号不串组、**程序滚动不反触联动而主动滚动才转主控**、
+     **过期 token 回调被丢弃不拉回旧组**、互换栏宽当前组不变、
+     冲突对齐先报错且保留旧对齐、应用合法新对齐先标待重定位再复位、
+     译文 v2 删段后按段落号重定位且保留缺口、保存两书版本/对齐版本/当前组并重开恢复。
+   - 视图静态渲染（jsdom）：一对多组两侧段落全渲染、单侧缺失显示“译文缺口”占位不借邻段、
+     选中段带 `selected` 类、本组缺失段给出说明。
+3. `npm run build` — 类型检查与构建通过。
+4. `npm run preview` 后 `curl` 冒烟：`/`、`/books/sample-book.json`、`/books/sample-book-v2.json`、
+   `/books/bilingual-src.json`、`/books/bilingual-dst.json`、`/books/bilingual-dst-v2.json`、
+   `/books/bilingual-align.json`、`/books/bilingual-align-conflict.json` 均返回 200。
+5. `npm ci` 在干净目录从 lock 文件安装成功（Dockerfile 的 `npm ci` 步骤据此可信）。
+6. Dockerfile/nginx.conf 为静态审查（本开发容器无 Docker 守护进程，未实际 `docker build`）；
    其构建步骤与本地已验证的 `npm ci && npm run build` 一致，产物由 nginx 托管静态文件。
 
 浏览器手工验收清单（建议逐项过一遍）：
@@ -84,6 +118,19 @@ npm run build        # 含 tsc --noEmit 严格类型检查
 - 导入面板点“载入示例 v2（删段落版）”→ 旧书签保留并标版本；
   段 15 的书签跳转提示“无法定位”（不会挂到同名标题）
 - 刷新页面 → 位置、字号行距、书签都在
+
+双语并排手工验收清单：
+
+- 顶栏切到“双语并排”→ 左短原文、右长译文并排；顶部显示“组级对应”，组内进度标“仅定位辅助、非句级”
+- 点原文“天未亮，船就离了岸。”→ 译文侧定位到对应组（两段长译），组内第 x/2 段仅作辅助
+- 点译文任一长译段 → 原文侧同组；不在任何组的译文段点击只提示、不硬挂相邻组
+- 切“两栏联动”→ 主动滚动左栏转主控，右栏自动跟到当前组；反向主动滚动右栏亦然；程序联动不来回拉扯
+- 设“第三章 碑”里的单侧缺失组 → 译文侧显示“译文缺口”占位，不借用邻段文字
+- 设置里单独调译文/原文字号 → 只该侧变化，当前组不跳
+- 点“载入译文 v2（删译段版）”→ 按段落号重定位、保留缺口并说明；布局与续读位置正确
+- 点“互换栏宽”/快速点不同组 → 当前组与主控不跳、说明清晰
+- 点“载入冲突对齐样本”→ 顶部提示冲突、**拒绝应用且保留当前对齐**，校验区列出冲突原因
+- 刷新页面 → 恢复两书版本、对齐版本与当前组
 
 ## 图书 JSON 格式
 
@@ -103,6 +150,30 @@ npm run build        # 含 tsc --noEmit 严格类型检查
 示例：`public/books/sample-book.json`（v1）与 `sample-book-v2.json`（v2，删除第 15 段，
 用于验证替换与书签无法定位）。重新生成：`node scripts/gen-sample.mjs`。
 
+## 双语对齐文档格式
+
+```jsonc
+{
+  "id": "demo-bilingual",          // 对齐 id（也是双语续读位置的键）
+  "srcBookId": "demo-bilingual-src",
+  "srcEdition": "v1",
+  "dstBookId": "demo-bilingual-dst",
+  "dstEdition": "v1",
+  "version": "a1",                 // 对齐版本标识
+  "groups": [                      // 组序即阅读顺序；每侧在本书内连续
+    { "id": "g-depart", "src": [4], "dst": [4, 5] },  // 一对多：1 短原文 ↔ 2 长译
+    { "id": "g-stele-blank", "src": [13], "dst": [] } // 单侧缺失：译文侧为空 = 缺口
+  ]
+}
+```
+
+约束（违反即硬冲突、拒绝应用、绝不擅选）：同侧段不得入多组；组内同侧段落须在书内连续；
+组序两侧一致。声明段落在当前版本缺失 ⇒ 降级为缺口并说明，不借用相邻段。
+
+示例数据：`public/books/bilingual-src.json`、`bilingual-dst.json`、`bilingual-dst-v2.json`
+（删译段版）、`bilingual-align.json`、`bilingual-align-conflict.json`（故意冲突样本）。
+重新生成：`node scripts/gen-bilingual.mjs`。
+
 ## 设计要点
 
 - **位置模型**：`(para, cp)` = 稳定段落号 + 段内 Unicode 码点偏移（`Intl.Segmenter`
@@ -116,18 +187,26 @@ npm run build        # 含 tsc --noEmit 严格类型检查
   闭合页为正式边界，未闭合页右边界待定并在 UI 标注；总页数只在章排完后给出。
 - **布局版本**：排版参数（字号/行距/字体/视口/字体就绪）任一变化 ⇒ 会话代数 +1，
   旧会话取消且提交前再查代数，过期结果直接丢弃。
+- **双语对齐**：纯函数校验/索引（`engine/align.ts`）。硬冲突一次性列出、`index=null`、不应用；
+  组内进度仅据段序号计算，界面对外只称“组级/仅定位辅助”。
+- **双语回授控制**：每次联动滚动带自增 token；视图完成滚动后回执，`ackScroll` 用 token 判定过期即丢弃。
+  滚动来源分 `programmatic`/`user`：只有 `user`（主动滚动）才转主控并联动，`programmatic` 一律忽略。
+  改对齐时 `alignGeneration+1`、清空 `pendingScroll`、置 `relocating`，落定后再复位。
 - **持久化**（IndexedDB `ebook-reader`）：`books`（图书 JSON）、`positions`
   （每书一条：段落号+码点）、`bookmarks`（含创建时 edition 与原文摘录）、
-  `settings`（字号/行距/字体）。页码不入库。
+  `settings`（字号/行距/字体）、`alignments`（对齐文档）、`bilingualPositions`
+  （每对齐一条：两书版本 + 对齐版本 + 当前组 id + 锚段）。页码、滚动像素不入库。
 
 ## 目录结构
 
 ```
 src/
   engine/    grapheme.ts（字素/码点） measure.ts（测量） layout.ts（断行/分页/会话） book.ts（校验/章划分）
-  db/        database.ts（IndexedDB 封装）
-  state/     readerStore.ts（阅读器状态：锚点、会话调度、导航、书签、导入替换）
+             align.ts（双语对齐校验/索引）
+  db/        database.ts（IndexedDB 封装，v2 含 alignments / bilingualPositions）
+  state/     readerStore.ts（单语阅读状态） bilingualStore.ts（双语并排状态：选段联动、回授控制、持久化）
   components/ 阅读视图（分页/连续/排版中）、目录、书签、设置、导入、检查面板
-tests/       vitest 用例（引擎 + store 集成）
-public/books/ 示例图书 v1/v2
+             bilingual/（BilingualView、RowsView、ColumnsView、GroupSide、BilingualPanel）
+tests/       vitest 用例（引擎 + store 集成 + 对齐 + 双语 + 视图静态渲染）
+public/books/ 单语示例 v1/v2；双语 src/dst/dst-v2 与对齐/冲突对齐样本
 ```

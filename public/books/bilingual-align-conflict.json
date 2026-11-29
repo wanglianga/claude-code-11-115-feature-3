@@ -1,0 +1,180 @@
+{
+  "id": "demo-bilingual-conflict",
+  "srcBookId": "demo-bilingual-src",
+  "srcEdition": "v1",
+  "dstBookId": "demo-bilingual-dst",
+  "dstEdition": "v1",
+  "version": "conflict",
+  "groups": [
+    {
+      "id": "g-title",
+      "src": [
+        1
+      ],
+      "dst": [
+        1
+      ]
+    },
+    {
+      "id": "g-intro",
+      "src": [
+        2
+      ],
+      "dst": [
+        2
+      ]
+    },
+    {
+      "id": "g-ch1",
+      "src": [
+        3
+      ],
+      "dst": [
+        3
+      ]
+    },
+    {
+      "id": "g-depart",
+      "src": [
+        4
+      ],
+      "dst": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "g-nowind",
+      "src": [
+        5
+      ],
+      "dst": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "g-wind",
+      "src": [
+        6
+      ],
+      "dst": [
+        8
+      ]
+    },
+    {
+      "id": "g-ch2",
+      "src": [
+        7
+      ],
+      "dst": [
+        9
+      ]
+    },
+    {
+      "id": "g-island",
+      "src": [
+        8
+      ],
+      "dst": [
+        10
+      ]
+    },
+    {
+      "id": "g-landing",
+      "src": [
+        9
+      ],
+      "dst": [
+        11
+      ]
+    },
+    {
+      "id": "g-footprints",
+      "src": [
+        10
+      ],
+      "dst": [
+        12
+      ]
+    },
+    {
+      "id": "g-ch3",
+      "src": [
+        11
+      ],
+      "dst": [
+        13
+      ]
+    },
+    {
+      "id": "g-stele",
+      "src": [
+        12
+      ],
+      "dst": [
+        14
+      ]
+    },
+    {
+      "id": "g-stele-blank",
+      "src": [
+        13
+      ],
+      "dst": []
+    },
+    {
+      "id": "g-rubbing",
+      "src": [
+        14
+      ],
+      "dst": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "g-ch4",
+      "src": [
+        15
+      ],
+      "dst": [
+        17
+      ]
+    },
+    {
+      "id": "g-homeward",
+      "src": [
+        16
+      ],
+      "dst": [
+        18
+      ]
+    },
+    {
+      "id": "g-lamps",
+      "src": [
+        17
+      ],
+      "dst": [
+        19
+      ]
+    },
+    {
+      "id": "g-end",
+      "src": [
+        18
+      ],
+      "dst": [
+        20
+      ]
+    },
+    {
+      "id": "g-conflict-dup",
+      "src": [
+        4
+      ],
+      "dst": []
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "demo-bilingual-src",
+  "title": "双语示例·原文",
+  "edition": "v1",
+  "paragraphs": [
+    {
+      "n": 1,
+      "type": "heading",
+      "level": 1,
+      "text": "双语对照片段"
+    },
+    {
+      "n": 2,
+      "type": "body",
+      "text": "本册用于检验双语并排阅读：左是短原文，右是长译文。"
+    },
+    {
+      "n": 3,
+      "type": "heading",
+      "level": 1,
+      "text": "第一章 出海"
+    },
+    {
+      "n": 4,
+      "type": "body",
+      "text": "天未亮，船就离了岸。"
+    },
+    {
+      "n": 5,
+      "type": "body",
+      "text": "海上无风，桅杆静静立着。"
+    },
+    {
+      "n": 6,
+      "type": "body",
+      "text": "船工说，午后会有信风。"
+    },
+    {
+      "n": 7,
+      "type": "heading",
+      "level": 1,
+      "text": "第二章 岛"
+    },
+    {
+      "n": 8,
+      "type": "body",
+      "text": "岛在雾里，像一枚青螺。"
+    },
+    {
+      "n": 9,
+      "type": "body",
+      "text": "我们在礁石间靠岸。"
+    },
+    {
+      "n": 10,
+      "type": "body",
+      "text": "沙滩上有人留下的足迹。"
+    },
+    {
+      "n": 11,
+      "type": "heading",
+      "level": 1,
+      "text": "第三章 碑"
+    },
+    {
+      "n": 12,
+      "type": "body",
+      "text": "林子里有一块断碑。"
+    },
+    {
+      "n": 13,
+      "type": "body",
+      "text": "碑上的字被雨水磨平了。"
+    },
+    {
+      "n": 14,
+      "type": "body",
+      "text": "我们拓下残存的笔画。"
+    },
+    {
+      "n": 15,
+      "type": "heading",
+      "level": 1,
+      "text": "第四章 归"
+    },
+    {
+      "n": 16,
+      "type": "body",
+      "text": "傍晚起风，船披上了帆。"
+    },
+    {
+      "n": 17,
+      "type": "body",
+      "text": "回望岛上，灯火次第亮起。"
+    },
+    {
+      "n": 18,
+      "type": "body",
+      "text": "全篇完。"
+    }
+  ],
+  "toc": [
+    {
+      "title": "第一章 出海",
+      "para": 3
+    },
+    {
+      "title": "第二章 岛",
+      "para": 7
+    },
+    {
+      "title": "第三章 碑",
+      "para": 11
+    },
+    {
+      "title": "第四章 归",
+      "para": 15
+    }
+  ]
+}

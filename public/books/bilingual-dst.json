@@ -1,0 +1,130 @@
+{
+  "id": "demo-bilingual-dst",
+  "title": "A Bilingual Sample (Translation)",
+  "edition": "v1",
+  "paragraphs": [
+    {
+      "n": 1,
+      "type": "heading",
+      "level": 1,
+      "text": "A Bilingual Sample"
+    },
+    {
+      "n": 2,
+      "type": "body",
+      "text": "This little booklet exists to exercise side-by-side bilingual reading: on the left sits a short source passage, and on the right a long translation. The translation is deliberately wordy, so that a single short paragraph of the original can fan out into two or more long paragraphs of English — and so that anything pretending to be a sentence-level match would be exposed as a lie."
+    },
+    {
+      "n": 3,
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter One: Setting Out"
+    },
+    {
+      "n": 4,
+      "type": "body",
+      "text": "Before daybreak the boat had already slipped away from the shore, and the harbor lights shrank to pinpricks behind us. No one aboard spoke for a long while; the only sounds were the creak of the hull and the patient slap of black water against the planks."
+    },
+    {
+      "n": 5,
+      "type": "body",
+      "text": "This first short sentence of the source — that the boat left the shore before dawn — has been inflated, on purpose, into this entire second block, so a reader can see plainly that the two sides do not line up sentence for sentence. Any correspondence claimed here is at the level of the group and nothing finer."
+    },
+    {
+      "n": 6,
+      "type": "body",
+      "text": "Out on the water there was no wind at all. The mast stood perfectly still, a bare vertical line drawn against a pale sky that was only just beginning to fill with color, and the slack sails hung like laundry waiting for a breeze that had not yet decided to arrive."
+    },
+    {
+      "n": 7,
+      "type": "body",
+      "text": "Nothing moved. Even the small pennant at the masthead hung limp and lifeless, and the sea lay flat and grey from rail to rail, as though the whole morning had been holding its breath and had forgotten how to let it out."
+    },
+    {
+      "n": 8,
+      "type": "body",
+      "text": "The boatmen, who knew these waters better than they knew their own hands, said a steady trade wind would come up in the afternoon. Until then there was nothing to do but wait — to mend a rope here, to bail a little water there, and to keep one eye on the horizon for the first dark ripple that would announce the weather had made up its mind."
+    },
+    {
+      "n": 9,
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Two: The Island"
+    },
+    {
+      "n": 10,
+      "type": "body",
+      "text": "The island lay half dissolved in the mist, and seen from the water it looked for all the world like a single dark snail-shell set down upon the sea. Its outline came and went as the fog breathed in and out, so one could never be quite sure whether it was truly there or only a trick of tired eyes and grey morning light."
+    },
+    {
+      "n": 11,
+      "type": "body",
+      "text": "We came ashore among the rocks, picking our way carefully where the swell broke white over the black stone, and hauled the boat up far enough that the tide could not take it back while we were gone."
+    },
+    {
+      "n": 12,
+      "type": "body",
+      "text": "There on the sand were footprints — not ours, and not fresh, but pressed deep enough to show that whoever had walked here before us had done so calmly, without hurry, as though they had every right to be on this island and no reason at all to hide it."
+    },
+    {
+      "n": 13,
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Three: The Stone"
+    },
+    {
+      "n": 14,
+      "type": "body",
+      "text": "In the woods stood a broken stele, snapped off near the base and leaning at an angle that made it look, in the half-light, like a person listening for something very far away."
+    },
+    {
+      "n": 15,
+      "type": "body",
+      "text": "We took rubbings of the strokes that remained, pressing the paper down with the flat of our palms and working the charcoal gently back and forth until the ghost of an old inscription began to surface, incomplete and half-guessed."
+    },
+    {
+      "n": 16,
+      "type": "body",
+      "text": "The words, where they could still be read, were not a proclamation or a boast but something quieter — a name, perhaps, and a date, and the small stubborn hope that whoever carved them had trusted the stone to outlast memory itself."
+    },
+    {
+      "n": 17,
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Four: Homeward"
+    },
+    {
+      "n": 18,
+      "type": "body",
+      "text": "Toward evening the wind came up at last, and the boat put on its sails the way a traveler puts on a coat, and we turned our back on the island with a relief we were not quite willing to admit to one another."
+    },
+    {
+      "n": 19,
+      "type": "body",
+      "text": "Looking back, we saw the lamps come on one after another along the island shore, small and orderly and warm; and for a moment the place stopped being a puzzle to be solved and became simply a place where someone, somewhere, had chosen to live."
+    },
+    {
+      "n": 20,
+      "type": "body",
+      "text": "Here ends the sample."
+    }
+  ],
+  "toc": [
+    {
+      "title": "Chapter One: Setting Out",
+      "para": 3
+    },
+    {
+      "title": "Chapter Two: The Island",
+      "para": 9
+    },
+    {
+      "title": "Chapter Three: The Stone",
+      "para": 13
+    },
+    {
+      "title": "Chapter Four: Homeward",
+      "para": 17
+    }
+  ]
+}

@@ -6,10 +6,18 @@
  * 入库的位置只有（稳定段落号, 码点偏移）。
  */
 
-import type { BookJson, Bookmark, Position, ReaderSettings } from '../types';
+import type {
+  AlignDoc,
+  BilingualPosition,
+  BookJson,
+  Bookmark,
+  Position,
+  ReaderSettings,
+} from '../types';
 
 const DB_NAME = 'ebook-reader';
-const DB_VERSION = 1;
+// v2：新增 alignments（对齐文档）与 bilingualPositions（双语续读位置）两库
+const DB_VERSION = 2;
 
 export const DEFAULT_SETTINGS: ReaderSettings = {
   id: 'global',
@@ -38,6 +46,12 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains('settings')) {
         db.createObjectStore('settings', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('alignments')) {
+        db.createObjectStore('alignments', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('bilingualPositions')) {
+        db.createObjectStore('bilingualPositions', { keyPath: 'id' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -105,4 +119,28 @@ export async function saveSettings(settings: ReaderSettings): Promise<void> {
 
 export async function getSettings(): Promise<ReaderSettings | undefined> {
   return tx('settings', 'readonly', (s) => s.get('global')) as Promise<ReaderSettings | undefined>;
+}
+
+// ---------------------------------------------------------------- alignments
+
+export async function saveAlignment(doc: AlignDoc): Promise<void> {
+  await tx('alignments', 'readwrite', (s) => s.put(doc));
+}
+
+export async function getAlignment(id: string): Promise<AlignDoc | undefined> {
+  return tx('alignments', 'readonly', (s) => s.get(id)) as Promise<AlignDoc | undefined>;
+}
+
+export async function listAlignments(): Promise<AlignDoc[]> {
+  return (await tx('alignments', 'readonly', (s) => s.getAll())) as AlignDoc[];
+}
+
+// ---------------------------------------------------------------- bilingualPositions
+
+export async function saveBilingualPosition(pos: BilingualPosition): Promise<void> {
+  await tx('bilingualPositions', 'readwrite', (s) => s.put(pos));
+}
+
+export async function getBilingualPosition(id: string): Promise<BilingualPosition | undefined> {
+  return tx('bilingualPositions', 'readonly', (s) => s.get(id)) as Promise<BilingualPosition | undefined>;
 }

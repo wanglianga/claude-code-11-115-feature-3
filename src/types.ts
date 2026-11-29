@@ -111,6 +111,91 @@ export type PaginateResult =
   | { ok: true; pages: Page[] }
   | { ok: false; reason: string };
 
+// ============================================================================
+// 双语并排阅读：对齐组、解析索引、双语位置
+//
+// 输入为两份本地图书 + 人工确认的对齐组。每组列双方连续段，可一对多或单侧缺失，
+// 只声明“组级”对应；同侧段不得入多组，组序两侧必须一致。冲突先报错、绝不擅选。
+// 组内进度只能作为定位辅助，绝不能假称为句级对应。
+// ============================================================================
+
+/** 一个对齐组：两侧段落号列表，各自在本书内按顺序连续；任一侧可为空（单侧缺失）。 */
+export interface AlignGroupJson {
+  /** 组 id（稳定，用于保存当前组） */
+  id: string;
+  /** 原文侧段落号（按书内顺序连续） */
+  src: number[];
+  /** 译文侧段落号（按书内顺序连续）；空数组 = 该组无译文 */
+  dst: number[];
+}
+
+/** 对齐文档：两份图书 + 组列表。 */
+export interface AlignDoc {
+  id: string;
+  srcBookId: string;
+  srcEdition: string;
+  dstBookId: string;
+  dstEdition: string;
+  /** 对齐版本标识 */
+  version: string;
+  groups: AlignGroupJson[];
+}
+
+/** 解析后的对齐组：已按当前版本剔除缺失段，保留声明列表用于说明。 */
+export interface ResolvedGroup {
+  id: string;
+  /** 组序（0 起，等于对齐文档中的顺序） */
+  index: number;
+  declaredSrc: number[];
+  declaredDst: number[];
+  /** 当前原文版本中实际存在的段落号（书序） */
+  srcPresent: number[];
+  /** 当前译文版本中实际存在的段落号（书序） */
+  dstPresent: number[];
+  /** 声明了但当前版本缺失的段落号 */
+  srcMissing: number[];
+  dstMissing: number[];
+}
+
+/** 对齐解析索引。 */
+export interface AlignIndex {
+  groups: ResolvedGroup[];
+  /** 原文段落号 → 组下标 */
+  srcGroupOf: Map<number, number>;
+  /** 译文段落号 → 组下标 */
+  dstGroupOf: Map<number, number>;
+  /** 段落号 → 书内位置下标（用于缺口/相邻判断） */
+  srcPos: Map<number, number>;
+  dstPos: Map<number, number>;
+}
+
+/** 对齐校验结果。errors 非空 ⇒ 硬冲突，拒绝应用；notes 为可应用的降级说明。 */
+export interface AlignValidation {
+  ok: boolean;
+  errors: string[];
+  notes: string[];
+  index: AlignIndex | null;
+}
+
+/** 双语续读位置：保存两书版本、对齐版本与当前组（页码等派生值不入库）。 */
+export interface BilingualPosition {
+  /** = 对齐 id */
+  id: string;
+  srcBookId: string;
+  dstBookId: string;
+  srcEdition: string;
+  dstEdition: string;
+  /** 保存时的对齐版本标识 */
+  alignVersion: string;
+  /** 当前组 id */
+  groupId: string;
+  /** 进入该组时主动选中的那一侧（用于恢复主控栏） */
+  anchorSide: 'src' | 'dst';
+  /** 主动选中的段落号（组内锚点，仍是组级语义） */
+  anchorPara: number;
+  updatedAt: number;
+}
+
 /** 一章的排版状态（增量推进） */
 export interface ChapterLayout {
   chapterIndex: number;
